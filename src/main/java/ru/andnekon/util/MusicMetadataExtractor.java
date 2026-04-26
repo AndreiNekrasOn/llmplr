@@ -17,9 +17,10 @@ public class MusicMetadataExtractor {
             AudioFile audio = AudioFileIO.read(audioPath.toFile());
             Tag tag = audio.getTag();
             if (tag != null && tag.hasField(FieldKey.TITLE.name())) {
+                String artist = tag.getFirst(FieldKey.ARTIST);
                 String title = tag.getFirst(FieldKey.TITLE);
-                if (title != null && !title.isBlank()) {
-                    return title.trim();
+                if (artist != null && title != null) {
+                    return artist + " - " + title;
                 }
             }
             return fallbackTitle(audioPath);

@@ -1,8 +1,6 @@
 package ru.andnekon.ui;
 
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import javafx.application.Platform;
@@ -17,6 +15,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import ru.andnekon.service.MusicScanService;
+import ru.andnekon.service.PlaylistGenerator;
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory;
 import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery;
 import uk.co.caprica.vlcj.player.base.MediaPlayer;
@@ -32,6 +31,7 @@ public class PlayerView {
     }
 
     private final MusicScanService msService;
+    private final PlaylistGenerator playlistGenerator;
 
     private final List<String> songs;
     private final Stage stage;
@@ -50,8 +50,13 @@ public class PlayerView {
     private int currentQueueIndex;
     private boolean isPaused = false;
 
-    public PlayerView(MusicScanService msService, List<String> librarySongs, Stage stage) {
+    public PlayerView(
+            MusicScanService msService,
+            PlaylistGenerator playlistGenerator,
+            List<String> librarySongs,
+            Stage stage) {
         this.msService = msService;
+        this.playlistGenerator = playlistGenerator;
         this.songs = librarySongs;
         this.stage = stage;
 
@@ -72,12 +77,10 @@ public class PlayerView {
     public void showUi() {
         HBox controlsBox = new HBox(10, playButton, nextButton, pauseButton);
 
-        VBox root = new VBox(10, queueList, controlsBox, promptField, generateBtn);
+        VBox root = new VBox(10, queueList, controlsBox, promptField, generateBtn );
 
         generateBtn.setOnMouseClicked(event -> {
-            List<String> shuffled = new ArrayList<>(songs);
-            Collections.shuffle(shuffled);
-            shuffled = shuffled.subList(0, 20);
+            List<String> playlist = playlistGenerator.generate("", songs);
 
             String current = null;
             if (!queue.isEmpty()) {
@@ -87,7 +90,7 @@ public class PlayerView {
             if (current != null) {
                 queue.add(current);
             }
-            queue.addAll(shuffled);
+            queue.addAll(playlist);
             currentQueueIndex = 0;
         });
 

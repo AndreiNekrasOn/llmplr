@@ -8,15 +8,15 @@ import org.jaudiotagger.tag.Tag;
 import java.nio.file.Path;
 
 /**
-  * author: Qwen3.6-Plus
-  */
+ * author: Qwen3.6-Plus
+ */
 public class MusicMetadataExtractor {
 
     public static String getTitle(Path audioPath) {
         try {
             AudioFile audio = AudioFileIO.read(audioPath.toFile());
             Tag tag = audio.getTag();
-            if (tag != null && tag.hasField(FieldKey.TITLE.toString())) {
+            if (tag != null && tag.hasField(FieldKey.TITLE.name())) {
                 String title = tag.getFirst(FieldKey.TITLE);
                 if (title != null && !title.isBlank()) {
                     return title.trim();
@@ -27,6 +27,8 @@ public class MusicMetadataExtractor {
             return fallbackTitle(audioPath);
         }
     }
+
+
 
     private static String fallbackTitle(Path path) {
         String filename = path.getFileName().toString();

@@ -30,7 +30,7 @@ public class MusicScanService {
         // Retrieved 2026-04-26, License - CC BY-SA 4.0
         try (Stream<Path> stream = Files.walk(Paths.get(dirPath))) {
             stream.filter(Files::isRegularFile)
-                .forEach(p -> result.add(p.toAbsolutePath()));;
+                .forEach(p -> result.add(p.toAbsolutePath()));
         }
         enrichMetadata(result);
         return result.stream().map(path -> pathToTitle.get(path)).toList();

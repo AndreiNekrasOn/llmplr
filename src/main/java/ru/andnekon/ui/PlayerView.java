@@ -1,6 +1,5 @@
 package ru.andnekon.ui;
 
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -14,8 +13,6 @@ import ru.andnekon.service.MusicScanService;
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory;
 import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery;
 import uk.co.caprica.vlcj.player.base.MediaPlayer;
-import uk.co.caprica.vlcj.player.base.MediaPlayerEventListener;
-import javafx.scene.media.Media;
 
 public class PlayerView {
 

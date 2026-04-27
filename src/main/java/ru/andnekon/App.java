@@ -11,9 +11,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 import ru.andnekon.service.ConfigService;
+import ru.andnekon.service.LlmPlaylistGenerator;
 import ru.andnekon.service.MusicScanService;
 import ru.andnekon.service.PlaylistGenerator;
 import ru.andnekon.service.RandomPlaylistGenerator;
+import ru.andnekon.service.TitleMatcherService;
 import ru.andnekon.ui.PlayerView;
 import ru.andnekon.util.ConfigLocator;
 
@@ -34,7 +36,7 @@ public class App extends Application {
             MusicScanService msService = new MusicScanService(
                     config.getProperty(ConfigService.LIB_DIR_PROP_NAME));
             List<String> libraryContent = msService.scan();
-            PlaylistGenerator playlistGenerator = new RandomPlaylistGenerator();
+            PlaylistGenerator playlistGenerator = new LlmPlaylistGenerator(config);
             PlayerView playerView = new PlayerView(msService, playlistGenerator, libraryContent, stage);
             playerView.showUi();
         } catch (Exception e) {
